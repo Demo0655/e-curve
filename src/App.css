@@ -1,0 +1,195 @@
+:root {
+  --bg: #f4f5ff;
+  --surface: #ffffff;
+  --surface-strong: #eef1ff;
+  --text: #211f34;
+  --muted: #706e86;
+  --accent: #5937ff;
+  --accent-soft: #ebe8ff;
+  --border: rgba(100, 95, 161, 0.12);
+  --shadow: 0 24px 80px rgba(26, 15, 78, 0.12);
+  --radius: 28px;
+  --font: system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, rgba(95, 70, 255, 0.18), transparent 24%),
+    radial-gradient(circle at bottom right, rgba(102, 120, 255, 0.16), transparent 18%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+}
+
+.hero-panel {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero-copy {
+  padding: 32px 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  margin-bottom: 18px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(89, 55, 255, 0.12);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-panel h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 4vw, 4.4rem);
+  line-height: 1.02;
+  max-width: 680px;
+}
+
+.hero-subtitle {
+  margin: 22px 0 32px;
+  max-width: 620px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.advantages-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.advantage-card {
+  display: flex;
+  gap: 16px;
+  padding: 22px;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 16px 40px rgba(26, 15, 78, 0.05);
+}
+
+.card-icon {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 1.15rem;
+}
+
+.advantage-card p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.visual-frame {
+  width: 100%;
+  max-width: 520px;
+  border-radius: 36px;
+  background: linear-gradient(180deg, #ffffff 0%, #f7f7ff 100%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow);
+  padding: 28px;
+  position: relative;
+}
+
+.visual-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at top right, rgba(108, 87, 255, 0.12), transparent 22%),
+    radial-gradient(circle at bottom left, rgba(86, 68, 255, 0.08), transparent 20%);
+  pointer-events: none;
+}
+
+.frame-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.dot.red {
+  background: #ff6b6b;
+}
+
+.dot.yellow {
+  background: #ffca4a;
+}
+
+.dot.green {
+  background: #45c27d;
+}
+
+.visual-frame img {
+  width: 100%;
+  display: block;
+  border-radius: 26px;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 980px) {
+  .hero-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy {
+    padding-bottom: 24px;
+  }
+
+  .advantages-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 32px 18px 48px;
+  }
+
+  .hero-subtitle {
+    margin: 18px 0 28px;
+  }
+
+  .advantage-card {
+    padding: 18px;
+  }
+}
